@@ -1,10 +1,8 @@
 ---
 layout: default
 ---
-{% if page.cat == "all" %}{% assign list = site.posts %}{% else %}{% assign list = site.posts | where: "cat", page.cat %}{% assign info = site.data.categories | where: "key", page.cat | first %}{% endif %}
-<main class="in">
-<div class="intro">{% if info %}<h1>{{ info.name }}</h1><p>{{ info.desc }}</p>{% else %}<h1>{{ site.description | escape }}</h1><p>시스템 보안을 공부하며 남기는 연구, CTF, 개발 기록</p>{% endif %}</div>
-{% unless info %}<nav class="cats" aria-label="카테고리 둘러보기">{% for c in site.data.categories %}{% assign n = site.posts | where: "cat", c.key | size %}<a href="{{ '/' | append: c.key | append: '/' | relative_url }}"><strong>{{ c.name }}</strong><span>{{ c.desc }}</span><small>글 {{ n }}개</small></a>{% endfor %}</nav>{% endunless %}
-<section class="posts"><h2>{% if info %}글 {{ list.size }}개{% else %}최근 글{% endif %}</h2>
-{% for post in list %}{% assign c = site.data.categories | where: "key", post.cat | first %}<a class="row" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y. %-m. %-d." }}</time><span class="txt"><strong>{{ post.title | escape }}</strong><span>{{ post.description | escape }}</span></span><b>{{ c.name }}</b></a>{% else %}<p class="none">아직 글이 없습니다. <a href="{{ '/' | relative_url }}">최근 글 보기</a></p>{% endfor %}
-</section></main>
+{% if page.cat == "all" %}{% assign list = site.posts %}{% else %}{% assign list = site.posts | where: "cat", page.cat %}{% endif %}
+<main class="in posts">
+<h1{% if page.cat == "all" %} class="sr"{% endif %}>{{ page.title | default: site.title | escape }}</h1>
+{% for post in list %}{% assign c = site.data.categories | where: "key", post.cat | first %}<a class="row" href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y. %-m. %-d." }}</time><strong>{{ post.title | escape }}</strong>{% if page.cat == "all" %}<b>{{ c.name }}</b>{% endif %}</a>{% else %}<p class="none">글 없음</p>{% endfor %}
+</main>
