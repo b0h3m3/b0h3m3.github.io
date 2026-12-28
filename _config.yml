@@ -1,0 +1,10 @@
+title: boheme lab
+description: 리눅스 커널과 보안을 공부한 기록
+lang: ko
+timezone: Asia/Seoul
+permalink: /:title/
+markdown: kramdown
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }

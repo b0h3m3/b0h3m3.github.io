@@ -1,0 +1,10 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14171a);--ink:light-dark(#16191c,#eceff1);--mut:light-dark(#59636b,#a5b0b8);--line:light-dark(#d5dbe0,#353d44);--code:light-dark(#f1f3f5,#1f2429);--link:light-dark(#0b57a4,#8cc2ff)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;padding:24px 20px 56px;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--link)}header a{color:var(--ink);font-weight:700;text-decoration:none}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line)}
+h1{font-size:32px;line-height:1.3;margin:36px 0 8px}h2{font-size:23px;margin:40px 0 8px}
+.date{color:var(--mut);font-size:15px;margin:0}
+pre{background:var(--code);padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.6}code{font-family:"D2Coding",Consolas,monospace;font-size:.9em;background:var(--code);padding:2px 4px}pre code{padding:0;font-size:inherit}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+.posts{list-style:none;padding:0}.posts li{padding:16px 0;border-bottom:1px solid var(--line)}.posts a{font-weight:700;margin-right:12px}.posts p{margin:4px 0 0}

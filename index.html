@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<h1>{{ site.description | escape }}</h1>
+<ul class="posts">
+{% for post in site.posts %}<li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><span class="date">{{ post.date | date: "%Y-%m-%d" }}</span><p>{{ post.description | escape }}</p></li>
+{% endfor %}</ul>
