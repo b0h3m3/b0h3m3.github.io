@@ -1,7 +1,7 @@
 ---
 title: "리눅스 namespace 1일차: 안에서 root인데 왜 호스트 이름을 못 바꿀까"
 description: "unshare로 namespace를 만들고, 같은 hostname 명령의 결과가 왜 달라지는지 확인했다."
-tags: [namespace, unshare, Ubuntu]
+cat: research
 ---
 
 user namespace 안에서 root가 되어도 모든 것을 바꿀 수 있는 것은 아니다. **바꾸려는 자원을 어느 user namespace가 소유하는지**에 따라 결과가 달라진다.

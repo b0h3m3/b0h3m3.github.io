@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{% if page.cat == "all" %}{% assign list = site.posts %}{% else %}{% assign list = site.posts | where: "cat", page.cat %}{% assign info = site.data.categories | where: "key", page.cat | first %}{% endif %}
+<header class="in home"><a class="name" href="{{ '/' | relative_url }}">boheme</a><p>{{ site.description | escape }}</p></header>
+<main class="in cabinet">
+<nav class="tabs" aria-label="카테고리"><a class="t-all" href="{{ '/' | relative_url }}"{% if page.cat == "all" %} aria-current="page"{% endif %}>전체</a>{% for c in site.data.categories %}<a class="t-{{ c.key }}" href="{{ '/' | append: c.key | append: '/' | relative_url }}"{% if page.cat == c.key %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}</nav>
+<div class="folder t-{{ page.cat }}"><div class="sheet">
+<div class="cap"><h1>{% if info %}{{ info.desc }}{% else %}최근 글{% endif %}</h1><span>{{ list.size }}개</span></div>
+{% for post in list %}{% assign c = site.data.categories | where: "key", post.cat | first %}<a class="row" href="{{ post.url | relative_url }}"><span class="info"><b>{{ c.name }}</b><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y. %-m. %-d." }}</time></span><span class="txt"><strong>{{ post.title | escape }}</strong><span>{{ post.description | escape }}</span></span></a>{% else %}<p class="none">아직 넣어 둔 글이 없습니다.</p>{% endfor %}
+</div></div>
+</main>

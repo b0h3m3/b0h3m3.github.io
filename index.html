@@ -1,25 +1,4 @@
 ---
-layout: default
+layout: folder
+cat: all
 ---
-<section class="field hero"><div class="in two">
-<div><h1>{{ site.description | escape }}</h1>
-<p>직접 실행한 명령과 결과, 그리고 왜 그렇게 되는지를 남깁니다.</p>
-<p class="hint">실험 상자의 옵션을 눌러 보세요. 새 namespace를 만들 때마다 안쪽 root가 할 수 있는 일이 달라집니다.</p></div>
-<div class="lab" id="lab">
-<p class="cmd"><code>$ unshare <b id="flags">-Ur</b></code></p>
-<div class="btns"><button type="button" id="opt-u" aria-pressed="false">-u 호스트 이름 분리</button><button type="button" id="opt-n" aria-pressed="false">-n 네트워크 분리</button></div>
-<div class="map">
-<span></span><span class="col">원래 공간</span><span class="col">새 공간</span>
-<b>user</b><i></i><i class="on" id="user-new"></i>
-<b>uts</b><i class="on" id="uts-old"></i><i id="uts-new"></i>
-<b>net</b><i class="on" id="net-old"></i><i id="net-new"></i>
-</div>
-<ul class="out" aria-live="polite"><li><code>hostname testns</code><strong id="r-u">거부</strong></li><li><code>ip link add test0 type dummy</code><strong id="r-n">거부</strong></li></ul>
-</div>
-</div></section>
-<section class="in list"><h2>글</h2>
-{% for post in site.posts %}<a class="row" href="{{ post.url | relative_url }}">
-<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-<div><h3>{{ post.title | escape }}</h3><p>{{ post.description | escape }}</p><p class="meta">{% for t in post.tags %}<span class="tag">{{ t | escape }}</span>{% endfor %}</p></div>
-</a>{% endfor %}
-</section>

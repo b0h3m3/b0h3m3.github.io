@@ -1,0 +1,5 @@
+- { key: research, name: 연구, desc: 커널과 시스템 보안 연구 기록 }
+- { key: ctf, name: CTF, desc: 대회와 워게임 풀이 }
+- { key: dev, name: 개발, desc: 직접 만든 도구와 프로젝트 }
+- { key: security, name: 보안, desc: 취약점 분석과 보안 개념 }
+- { key: etc, name: 기타, desc: 어디에도 넣기 애매한 것들 }

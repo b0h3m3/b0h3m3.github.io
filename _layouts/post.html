@@ -1,13 +1,11 @@
 ---
 layout: default
 ---
-<article>
-<div class="field head"><div class="in read">
-<h1>{{ page.title | escape }}</h1>
-<p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>{% for t in page.tags %}<span class="tag">{{ t | escape }}</span>{% endfor %}</p>
-</div></div>
-<div class="in read body">
-{{ content }}
-<nav class="more">{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">이전 글: {{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url | relative_url }}">다음 글: {{ page.next.title | escape }}</a>{% endif %}<a href="{{ '/' | relative_url }}">모든 글 보기</a></nav>
-</div>
-</article>
+{% assign c = site.data.categories | where: "key", page.cat | first %}
+<header class="in bar"><a class="name" href="{{ '/' | relative_url }}">boheme</a><nav aria-label="카테고리">{% for k in site.data.categories %}<a href="{{ '/' | append: k.key | append: '/' | relative_url }}"{% if k.key == page.cat %} aria-current="true"{% endif %}>{{ k.name }}</a>{% endfor %}</nav></header>
+<main class="in"><article>
+<div class="head"><p class="info"><a class="pill t-{{ c.key }}" href="{{ '/' | append: c.key | append: '/' | relative_url }}">{{ c.name }}</a><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></p>
+<h1>{{ page.title | escape }}</h1></div>
+<div class="body">{{ content }}</div>
+<nav class="more">{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">이전 글: {{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url | relative_url }}">다음 글: {{ page.next.title | escape }}</a>{% endif %}<a href="{{ '/' | append: c.key | append: '/' | relative_url }}">{{ c.name }} 글 모두 보기</a></nav>
+</article></main>
