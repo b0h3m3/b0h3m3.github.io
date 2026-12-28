@@ -2,7 +2,12 @@
 layout: default
 ---
 <article>
+<div class="wine head"><div class="in read">
 <h1>{{ page.title | escape }}</h1>
-<p class="date">{{ page.date | date: "%Y-%m-%d" }}</p>
+<p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>{% for t in page.tags %}<span class="tag">{{ t | escape }}</span>{% endfor %}</p>
+</div></div>
+<div class="in read body">
 {{ content }}
+<nav class="more">{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">이전 글: {{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url | relative_url }}">다음 글: {{ page.next.title | escape }}</a>{% endif %}<a href="{{ '/' | relative_url }}">모든 글 보기</a></nav>
+</div>
 </article>
