@@ -6,6 +6,7 @@
 <title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
 {% assign desc = page.description | default: site.description %}
 <meta name="description" content="{{ desc | escape }}">
+<meta name="theme-color" content="#06122c">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ desc | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
@@ -14,8 +15,9 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
+<header class="top"><div class="in"><a class="name" href="{{ '/' | relative_url }}">boheme</a><nav aria-label="카테고리">{% for k in site.data.categories %}<a href="{{ '/' | append: k.key | append: '/' | relative_url }}"{% if k.key == page.cat %} aria-current="true"{% endif %}>{{ k.name }}</a>{% endfor %}</nav></div></header>
 {{ content }}
-<footer class="in"><a href="{{ '/' | relative_url }}">boheme.kr</a><a href="https://github.com/b0h3m3">GitHub</a></footer>
+<footer><div class="in"><span>boheme.kr</span><a href="https://github.com/b0h3m3">GitHub</a></div></footer>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
