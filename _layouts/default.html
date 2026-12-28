@@ -15,9 +15,9 @@
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
-<header class="top"><div class="in"><a class="name" href="{{ '/' | relative_url }}">boheme</a><nav aria-label="카테고리">{% for k in site.data.categories %}<a href="{{ '/' | append: k.key | append: '/' | relative_url }}"{% if k.key == page.cat %} aria-current="true"{% endif %}>{{ k.name }}</a>{% endfor %}</nav></div></header>
+<header class="top"><div class="in"><a class="name" href="{{ '/' | relative_url }}">boheme</a><nav aria-label="메뉴">{% for k in site.data.categories %}<a href="{{ '/' | append: k.key | append: '/' | relative_url }}"{% if k.key == page.cat %} aria-current="true"{% endif %}>{{ k.name }}</a>{% endfor %}<a class="sep" href="{{ '/about/' | relative_url }}"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a><a href="{{ '/contact/' | relative_url }}"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></nav></div></header>
 {{ content }}
-<footer><div class="in"><a href="https://github.com/b0h3m3">GitHub</a></div></footer>
+<footer><div class="in"><span>© 2026 boheme. All rights reserved.</span><a href="https://github.com/b0h3m3">GitHub</a></div></footer>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
