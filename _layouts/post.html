@@ -6,5 +6,6 @@ layout: default
 <div class="head"><p class="info"><a class="cat" href="{{ '/' | append: c.key | append: '/' | relative_url }}">{{ c.name }}</a><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time></p>
 <h1>{{ page.title | escape }}</h1></div>
 <div class="body">{{ content }}</div>
-<nav class="more">{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">이전 글: {{ page.previous.title | escape }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url | relative_url }}">다음 글: {{ page.next.title | escape }}</a>{% endif %}<a href="{{ '/' | append: c.key | append: '/' | relative_url }}">{{ c.name }} 글 모두 보기</a></nav>
+{% assign list = site.posts | where: "cat", page.cat %}{% if list.size > 1 %}{% for p in list %}{% if p.url == page.url %}{% assign n = forloop.index0 %}{% endif %}{% endfor %}{% assign older = n | plus: 1 %}{% assign newer = n | minus: 1 %}
+<nav class="more">{% if older < list.size %}<a href="{{ list[older].url | relative_url }}">이전 글: {{ list[older].title | escape }}</a>{% endif %}{% if newer >= 0 %}<a href="{{ list[newer].url | relative_url }}">다음 글: {{ list[newer].title | escape }}</a>{% endif %}<a href="{{ '/' | append: c.key | append: '/' | relative_url }}">{{ c.name }} 글 모두 보기</a></nav>{% endif %}
 </article></main>
